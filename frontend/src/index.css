@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #071426;
+  --color-navy-900: #0B1F3A;
+  --color-navy-800: #132F54;
+  --color-royal-600: #1D4ED8;
+  --color-royal-500: #2563EB;
+  --color-royal-50: #EFF6FF;
+  --color-gold-500: #F59E0B;
+  --color-gold-400: #FBBF24;
+  --color-surface: #F4F8FD;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-navy-900);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}

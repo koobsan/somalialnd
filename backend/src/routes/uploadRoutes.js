@@ -1,0 +1,12 @@
+import { Router } from 'express';
+import multer from 'multer';
+import path from 'node:path';
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+import { requireAdmin } from '../middleware/adminAuth.js';
+const uploadDir=path.resolve('uploads');fs.mkdirSync(uploadDir,{recursive:true});
+const allowed=new Set(['application/pdf','image/jpeg','image/png','image/webp']);
+const storage=multer.diskStorage({destination:(req,file,cb)=>cb(null,uploadDir),filename:(req,file,cb)=>cb(null,crypto.randomUUID()+path.extname(file.originalname).toLowerCase())});
+const upload=multer({storage,limits:{fileSize:20*1024*1024},fileFilter:(req,file,cb)=>allowed.has(file.mimetype)?cb(null,true):cb(new Error('Allowed formats: PDF, JPG, PNG, WEBP'))});
+const router=Router();router.post('/',requireAdmin,upload.single('file'),(req,res)=>{if(!req.file)return res.status(400).json({message:'Choose a file first'});res.status(201).json({fileUrl:`/uploads/${req.file.filename}`,originalName:req.file.originalname,mimeType:req.file.mimetype,size:req.file.size});});
+export default router;
