@@ -255,6 +255,22 @@ app.delete("/api/exams/:id", requireAdmin, async (req, res) => {
   res.json({ success: true });
 });
 
+
+
+app.get("/", (req, res) => {
+  res.status(200).send("SomalilandExam Backend is Running!");
+});
+
+
+
+
+
+
+
+
+
+
+
 // --- QUIZZES ---
 app.get("/api/quizzes", async (req, res) => {
   const { q, subject, gradeClass, includeInactive } = req.query;
